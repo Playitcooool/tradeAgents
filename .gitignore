@@ -1,0 +1,15 @@
+.venv/
+node_modules/
+dist/
+coverage/
+.DS_Store
+*.log
+data/
+reports/
+_workspace/
+.env
+.env.*
+!.env.example
+*.db
+*.db-shm
+*.db-wal

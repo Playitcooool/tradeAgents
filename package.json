@@ -1,0 +1,61 @@
+{
+  "name": "tradeagents",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local Pi-powered US equities news and swing-trading research team",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "tradeagents": "./dist/cli.js"
+  },
+  "scripts": {
+    "build": "npm run clean && tsc -p tsconfig.build.json",
+    "check": "npm run typecheck && npm test",
+    "clean": "node -e \"require('node:fs').rmSync('dist',{recursive:true,force:true})\"",
+    "cli": "tsx src/cli.ts",
+    "pi": "pi",
+    "start": "node dist/cli.js",
+    "test": "vitest run",
+    "test:live": "TRADEAGENTS_LIVE_TESTS=1 vitest run tests/live.sources.test.ts",
+    "test:watch": "vitest",
+    "typecheck": "tsc -p tsconfig.json --noEmit"
+  },
+  "dependencies": {
+    "@earendil-works/pi-coding-agent": "0.82.0",
+    "better-sqlite3": "13.0.1",
+    "commander": "15.0.0",
+    "croner": "10.0.1",
+    "fast-xml-parser": "5.10.1",
+    "yaml": "2.9.0",
+    "zod": "4.4.3"
+  },
+  "devDependencies": {
+    "@baryonlabs/pi-agent-harness": "2.1.0",
+    "@types/better-sqlite3": "7.6.13",
+    "@types/node": "24.10.1",
+    "tsx": "4.20.6",
+    "typescript": "7.0.2",
+    "vitest": "4.1.10"
+  },
+  "pi": {
+    "extensions": [
+      "./.pi/extensions/tradeagents/index.ts"
+    ],
+    "skills": [
+      "./.pi/skills"
+    ],
+    "prompts": [
+      "./.pi/prompts"
+    ]
+  },
+  "allowScripts": {
+    "better-sqlite3@13.0.1": true,
+    "esbuild@0.25.12": true,
+    "esbuild@0.28.1": true,
+    "@google/genai": false,
+    "protobufjs": false,
+    "fsevents": false
+  }
+}
